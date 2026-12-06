@@ -91,6 +91,15 @@
       # cat = "bat";
     };
     initContent = ''
+      autoload -Uz add-zsh-hook
+
+      function rex_report_pwd() {
+        printf '\033]7;file://%s%s\033\\' "$HOST" "$PWD"
+      }
+
+      add-zsh-hook precmd rex_report_pwd
+      add-zsh-hook chpwd rex_report_pwd
+
       # 1. Deduplicate PATH (CRITICAL)
       typeset -U path PATH
 
@@ -292,6 +301,10 @@
       bind-key -T copy-mode-vi v send-keys -X begin-selection
       bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
       bind-key -T copy-mode-vi Escape send-keys -X cancel
+
+      # For PI harness
+      set -g extended-keys on
+      set -g extended-keys-format csi-u
 
       # Rosé Pine Moon theme
       set -g @rose_pine_variant 'moon'
